@@ -1,24 +1,29 @@
-import logo from './logo.svg';
 import './App.scss';
-
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  Link,
+} from "react-router-dom";
+import Nav from './components/Navigation/Nav';
+import Login from './components/UserLogin.js/Login';
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Hello world React with Hoi Dan IT
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <div className="App">
+        {/* <Nav /> */}
+        <Routes>
+          <Route path="/news" element={<div>News</div>} />
+          <Route path="/about" element={<div>Abouts</div>} />
+          <Route path="/contact" element={<div>Contact</div>} />
+          <Route path="/home" element={<div>Homea</div>} />
+          <Route path = "*" element={<div>Access Define</div>} /> 
+          <Route path = "/login" element={<div><Login/></div>} /> 
+
+        </Routes>
+        
+      </div>
+    </Router>
   );
 }
 
