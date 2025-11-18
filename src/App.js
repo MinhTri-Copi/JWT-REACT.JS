@@ -7,6 +7,7 @@ import {
 } from "react-router-dom";
 import Nav from './components/Navigation/Nav';
 import Login from './components/UserLogin.js/Login';
+import Register from './components/Register/Register.js';
 function App() {
   return (
     <Router>
@@ -19,6 +20,7 @@ function App() {
           <Route path="/home" element={<div>Homea</div>} />
           <Route path = "*" element={<div>Access Define</div>} /> 
           <Route path = "/login" element={<div><Login/></div>} /> 
+          <Route path = "/register" element={<div><Register/></div>} /> 
 
         </Routes>
         
