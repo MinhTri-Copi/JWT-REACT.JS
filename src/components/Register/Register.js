@@ -1,11 +1,25 @@
-import React from 'react';
+import React, { useState } from 'react';
 import "./Register.scss"
 import { useNavigate } from "react-router-dom";
 function Register(props) {
+
+    const[email,setEmail]= useState("");
+        const[phone,setPhone]= useState("");
+    const[userName,setUsername]= useState("");
+    const[password,setPassword]= useState("");
+    const[confirmPassword,setConfirmPassword]= useState("");
+
+
     let naagivate = useNavigate();
 
     const handleBackToLogin = () => {
         naagivate("/login");
+    }
+    const handleRegister= () =>
+    {
+        let userData = {email,phone,userName,password};;
+        console.log("Check user data : " , userData);
+        
     }
     return (
         <div className="register-container  ">
@@ -21,25 +35,30 @@ function Register(props) {
                     <div className="content-right  col-sm-5 col-12 d-flex flex-column gap-3 py-3">
                         <div className='form-group'>
                             <label >Email:</label>
-                            <input type="text" className='form-control' placeholder='Enter your email address'></input>
+                            <input type="text" className='form-control' placeholder='Enter your email address'
+                            value={email} onChange={(event)=>setEmail((event.target.value))}></input>
                         </div>
                         <div className='form-group'>
                             <label >PhoneNumber:</label>
-                            <input type="text" className='form-control' placeholder='Enter your phone number'></input>
+                            <input type="text" className='form-control' placeholder='Enter your phone number'
+                            value={phone} onChange={(event)=>setPhone((event.target.value))}></input>
                         </div>
                         <div className='form-group'>
                             <label >UserName:</label>
-                            <input type="text" className='form-control' placeholder='Enter your name'></input>
+                            <input type="text" className='form-control' placeholder='Enter your name'
+                            value={userName} onChange={(event)=>setUsername((event.target.value))}></input>
                         </div>
                          <div className='form-group'>
                             <label >Password:</label>
-                        <input type="Password" className='form-control' placeholder='Enter your Password'></input>
+                        <input type="Password" className='form-control' placeholder='Enter your Password'
+                        value={password} onChange={(event)=>setPassword((event.target.value))}></input>
                         </div>
                          <div className='form-group'>
                             <label >Re-enter password:</label>
-                        <input type="Password" className='form-control' placeholder='Enter your Password again'></input>
+                        <input type="Password" className='form-control' placeholder='Enter your Password again'
+                        value={confirmPassword} onChange={(event)=>setConfirmPassword((event.target.value))}></input>
                         </div>
-                        <button className='btn  btn-primary'>Register</button>
+                        <button className='btn  btn-primary' onClick={()=>handleRegister()}>Register</button>
 
                         <hr />
                         <div className='text-center'>
