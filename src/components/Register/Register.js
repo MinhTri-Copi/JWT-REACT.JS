@@ -1,9 +1,8 @@
 import React, { useState } from 'react';
 import "./Register.scss"
 import { useNavigate } from "react-router-dom";
-import { ToastContainer, toast } from 'react-toastify';
-import axios from 'axios';
-import { useEffect } from "react";
+import {toast } from 'react-toastify';
+import { registerNewUser } from '../../services/userService';
 
 
 function Register(props) {
@@ -59,6 +58,11 @@ function Register(props) {
             setObjCheckValidInput({...objCheckValidInput, isValidatePassword: false});
             return false;
         }
+        if (password && password.length < 4) {
+            toast.error("Password must be at least 4 characters long");
+            setObjCheckValidInput({...objCheckValidInput, isValidatePassword: false});
+            return false;
+        }
         if (!confirmPassword) {
             toast.error("Confirm password is required");
             setObjCheckValidInput({...objCheckValidInput, isValidateConfirmPassword: false});
@@ -73,17 +77,20 @@ function Register(props) {
         return true;
     }
 
-    const handleRegister = () => {
+    const handleRegister = async () => {
         let check=validateInput();
       if(check === true) {
-        axios.post("http://localhost:8081/api/v1/register", {
-            email,
-            phone,
-            userName,
-            password,
-        })
+        let data = await registerNewUser(email, phone, userName, password);
+        let serverData = data.data;
+        if(+serverData.EC === 0){
+            toast.success(serverData.EM);
+            naagivate("/login");
+        }else{
+            toast.error(serverData.EM);
+            setObjCheckValidInput({...objCheckValidInput, isValidateEmail: false});
+
+        }
       }
-    
 
     }
     return (

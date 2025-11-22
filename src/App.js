@@ -7,28 +7,26 @@ import {
   Link,
 } from "react-router-dom";
 import Nav from './components/Navigation/Nav';
-import Login from './components/UserLogin.js/Login';
-import Register from './components/Register/Register.js';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
-
-
+import { useState } from 'react';
+import { useEffect } from 'react';
+import _ from 'lodash';
+import AppRoute from './routes/appRoute';
 function App() {
+  const [account, setAccount] = useState({});
+  useEffect(() => {
+    let session = sessionStorage.getItem("account");
+    if(session){
+      setAccount(JSON.parse(session));
+    }
+  },[]);
+
   return (
     <Router>
+      <div className='app-header'> <Nav /></div>
       <div className="App">
-        {/* <Nav /> */}
-        <Routes>
-          <Route path="/news" element={<div>News</div>} />
-          <Route path="/about" element={<div>Abouts</div>} />
-          <Route path="/contact" element={<div>Contact</div>} />
-          <Route path="/home" element={<div>Homea</div>} />
-          <Route path="*" element={<div>Access Define</div>} />
-          <Route path="/login" element={<div><Login /></div>} />
-          <Route path="/register" element={<div><Register /></div>} />
-
-        </Routes>
-
+     <AppRoute/>
       </div>
       <ToastContainer
        position="top-right"
